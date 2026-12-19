@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Anzu 🍩</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+    animation: aparecer 2s ease;
+}
+
+h1 {
+    color: #ff1744;
+    font-size: clamp(30px, 8vw, 65px);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px red;
+}
+
+.dedo {
+    font-size: clamp(150px, 45vw, 350px);
+    display: block;
+    animation: flutuar 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 25px red);
+    user-select: none;
+}
+
+p {
+    font-size: 22px;
+    color: #aaa;
+    margin-top: 20px;
+}
+
+.rosquinha {
+    position: absolute;
+    top: -80px;
+    pointer-events: none;
+    z-index: 1;
+    animation: queda linear infinite;
+    user-select: none;
+}
+
+@keyframes queda {
+    0% {
+        transform: translateY(-80px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(5deg);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ANZU</h1>
+
+    <span class="dedo">🖕</span>
+
+    <p>Uma mensagem especial foi preparada para você.</p>
+</div>
+
+<script>
+function criarRosquinha() {
+    const rosquinha = document.createElement("div");
+
+    rosquinha.className = "rosquinha";
+    rosquinha.textContent = "🍩";
+
+    rosquinha.style.left = Math.random() * 100 + "vw";
+    rosquinha.style.animationDuration =
+        (4 + Math.random() * 7) + "s";
+
+    rosquinha.style.animationDelay =
+        -(Math.random() * 10) + "s";
+
+    rosquinha.style.fontSize =
+        (25 + Math.random() * 35) + "px";
+
+    document.body.appendChild(rosquinha);
+}
+
+for (let i = 0; i < 45; i++) {
+    criarRosquinha();
+}
+</script>
+
+</body>
+</html>
